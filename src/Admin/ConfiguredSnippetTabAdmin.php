@@ -101,4 +101,9 @@ class ConfiguredSnippetTabAdmin extends Admin
     {
         return 'snippet_tabs.' . $tabConfig->snippetType . '_' . $tabConfig->formKey;
     }
+
+    public static function getPriority(): int
+    {
+        return -20;
+    }
 }

@@ -227,6 +227,11 @@ class ConfiguredSnippetTabAdminTest extends TestCase
         self::assertSame(['Sulu' => ['Snippet Tabs' => []]], $this->admin->getSecurityContexts());
     }
 
+    public function testGetPriorityIsBelowDefault(): void
+    {
+        self::assertLessThan(0, $this->admin->getPriority());
+    }
+
     public function testGetSecurityContextsDeduplicatesEqualContexts(): void
     {
         $this->tabConfigCollectionProvider->tabConfigCollection->add(new TabConfig('Title 1', 'shop', 10, 'key_1'));
@@ -245,8 +250,10 @@ class ConfiguredSnippetTabAdminTest extends TestCase
         string $name,
         string $path,
         string $resourceKey = SnippetInterface::RESOURCE_KEY,
-    ): ViewBuilderInterface {
+    ): ViewBuilderInterface
+    {
         return $this->viewBuilderFactory->createResourceTabViewBuilder($name, $path)
             ->setResourceKey($resourceKey);
     }
+
 }
