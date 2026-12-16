@@ -31,6 +31,14 @@ class ResolverTest extends TestCase
         $this->metadataResolver = $this->createMock(MetadataResolver::class);
     }
 
+    public function testResolvesIntoTheTabsExtension(): void
+    {
+        $resolver = $this->createResolver([]);
+
+        self::assertSame('tabs', $resolver->getType());
+        self::assertNull($resolver->getOutputPath());
+    }
+
     public function testResolveReturnsNullForNonSnippetDimensionContent(): void
     {
         $resolver = $this->createResolver([$this->createField('opening')]);

@@ -44,4 +44,14 @@ readonly class Resolver implements ResolverInterface
             [],
         );
     }
+
+    public function getType(): string
+    {
+        return 'tabs';
+    }
+
+    public function getOutputPath(): ?string
+    {
+        return null;
+    }
 }
